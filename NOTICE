@@ -1,0 +1,89 @@
+BrowserDig
+Copyright 2025 BrowserDig Team
+
+This product includes software developed by the BrowserDig Team.
+
+================================================================================
+
+This software contains code derived from or inspired by the following projects:
+
+Python Standard Library
+Copyright (c) 2001-2024 Python Software Foundation
+Licensed under the Python Software Foundation License
+https://docs.python.org/3/license.html
+
+================================================================================
+
+THIRD-PARTY DEPENDENCIES
+
+The following third-party libraries may be included in binary distributions:
+
+PyInstaller (Build Dependency)
+Copyright (c) 2005-2024, PyInstaller Development Team
+Licensed under the GNU General Public License v2.0 with a special exception
+https://github.com/pyinstaller/pyinstaller
+
+PyYAML (Optional Runtime Dependency)
+Copyright (c) 2017-2021 Ingy döt Net
+Copyright (c) 2006-2016 Kirill Simonov
+Licensed under the MIT License
+https://github.com/yaml/pyyaml
+
+================================================================================
+
+PLATFORM-SPECIFIC COMPONENTS
+
+macOS:
+This software may use Apple's plistlib module for parsing property list files.
+The plistlib module is part of the Python Standard Library.
+
+Windows:
+This software may use Windows-specific APIs through the Python Standard Library.
+
+Linux:
+This software uses standard POSIX APIs available on Linux systems.
+
+================================================================================
+
+FORENSIC USE NOTICE
+
+This software is designed for forensic analysis and incident response purposes.
+Users are responsible for ensuring they have proper authorization before
+analyzing any browser data or computer systems.
+
+The BrowserDig Team does not assume any responsibility for the misuse of this
+software or any legal consequences arising from its use.
+
+================================================================================
+
+SECURITY AND PRIVACY
+
+This software operates entirely offline and does not transmit any data over
+the network. All analysis is performed locally on the user's system.
+
+The software operates in read-only mode and does not modify any input files
+or browser profiles during analysis.
+
+Users should be aware that browser artifacts may contain sensitive personal
+information and should handle such data according to applicable privacy laws
+and organizational policies.
+
+================================================================================
+
+DISCLAIMER
+
+This software is provided "AS IS" without warranty of any kind. The authors
+and contributors disclaim all warranties, express or implied, including but
+not limited to the warranties of merchantability, fitness for a particular
+purpose, and non-infringement.
+
+In no event shall the authors or contributors be liable for any claim, damages,
+or other liability, whether in an action of contract, tort, or otherwise,
+arising from, out of, or in connection with the software or the use or other
+dealings in the software.
+
+================================================================================
+
+For the most up-to-date license information and dependency details, please
+refer to the project repository at:
+https://github.com/browserdig/browserdig

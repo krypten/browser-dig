@@ -1,0 +1,24 @@
+# Build dependencies for BrowserDig
+# Install with: pip install -r requirements-build.txt
+
+# Core build tool
+pyinstaller>=5.0.0,<7.0.0
+
+# Optional dependencies for enhanced functionality
+# PyYAML for YAML rule support (optional at runtime)
+PyYAML>=6.0,<7.0
+
+# Performance monitoring (required for resource optimization)
+psutil>=5.8.0,<6.0.0
+
+# Development and testing (for build validation)
+pytest>=7.0.0,<8.0.0
+pytest-cov>=4.0.0,<5.0.0
+
+# Type checking (for build-time validation)
+mypy>=1.0.0,<2.0.0
+
+# Code formatting and linting (for CI builds)
+black>=22.0.0,<24.0.0
+flake8>=5.0.0,<7.0.0
+isort>=5.10.0,<6.0.0

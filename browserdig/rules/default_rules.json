@@ -1,0 +1,291 @@
+{
+  "rules": [
+    {
+      "id": "malicious_domain_access",
+      "name": "Malicious Domain Access",
+      "description": "Access to known malicious or suspicious domains",
+      "level": "HIGH",
+      "conditions": [
+        {
+          "field": "domain",
+          "operator": "in",
+          "values": [
+            "malware.example.com",
+            "phishing.test",
+            "c2.badactor.net",
+            "trojan.malicious.org",
+            "ransomware.evil.com",
+            "botnet.command.net"
+          ]
+        },
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "visit"
+        }
+      ]
+    },
+    {
+      "id": "bulk_file_downloads",
+      "name": "Bulk File Downloads",
+      "description": "Multiple file downloads in short timeframe indicating data exfiltration or malware distribution",
+      "level": "MEDIUM",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "download"
+        },
+        {
+          "field": "timestamp_utc",
+          "operator": "time_window",
+          "value": "1h",
+          "count": ">10"
+        }
+      ]
+    },
+    {
+      "id": "executable_downloads",
+      "name": "Executable File Downloads",
+      "description": "Downloads of potentially malicious executable files",
+      "level": "HIGH",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "download"
+        },
+        {
+          "field": "file_name",
+          "operator": "regex",
+          "pattern": ".*\\.(exe|scr|bat|cmd|com|pif|vbs|js|jar|msi|deb|rpm|dmg|pkg)$"
+        }
+      ]
+    },
+    {
+      "id": "suspicious_tld_access",
+      "name": "Suspicious TLD Access",
+      "description": "Access to domains with unusual or suspicious top-level domains",
+      "level": "MEDIUM",
+      "conditions": [
+        {
+          "field": "domain",
+          "operator": "regex",
+          "pattern": ".*\\.(tk|ml|ga|cf|bit|onion|i2p|darkweb)$"
+        },
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "visit"
+        }
+      ]
+    },
+    {
+      "id": "frequent_login_attempts",
+      "name": "Frequent Login Attempts",
+      "description": "Multiple login attempts in short timeframe indicating credential stuffing or brute force",
+      "level": "MEDIUM",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "login"
+        },
+        {
+          "field": "timestamp_utc",
+          "operator": "time_window",
+          "value": "10m",
+          "count": ">5"
+        }
+      ]
+    },
+    {
+      "id": "insecure_cookie_domains",
+      "name": "Insecure Cookie Domains",
+      "description": "Cookies set by suspicious or insecure domains",
+      "level": "LOW",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "cookie"
+        },
+        {
+          "field": "cookie_domain",
+          "operator": "regex",
+          "pattern": ".*(tracking|analytics|ads|malware|phishing).*"
+        }
+      ]
+    },
+    {
+      "id": "disabled_security_features",
+      "name": "Disabled Security Features",
+      "description": "Browser preferences indicating disabled security features",
+      "level": "HIGH",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "preference"
+        },
+        {
+          "field": "process_note",
+          "operator": "regex",
+          "pattern": ".*(password.manager.disabled|safe.browsing.disabled|popup.blocker.disabled|security.warning.disabled).*"
+        }
+      ]
+    },
+    {
+      "id": "tor_browser_usage",
+      "name": "Tor Browser Usage",
+      "description": "Evidence of Tor browser usage for anonymization",
+      "level": "INFO",
+      "conditions": [
+        {
+          "field": "url",
+          "operator": "contains",
+          "value": ".onion"
+        }
+      ]
+    },
+    {
+      "id": "cryptocurrency_mining_sites",
+      "name": "Cryptocurrency Mining Sites",
+      "description": "Access to known cryptocurrency mining or related suspicious sites",
+      "level": "MEDIUM",
+      "conditions": [
+        {
+          "field": "domain",
+          "operator": "regex",
+          "pattern": ".*(coinhive|cryptoloot|jsecoin|minergate|nicehash|mining|crypto).*"
+        },
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "visit"
+        }
+      ]
+    },
+    {
+      "id": "suspicious_file_extensions",
+      "name": "Suspicious File Extensions",
+      "description": "Downloads of files with suspicious or uncommon extensions",
+      "level": "MEDIUM",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "download"
+        },
+        {
+          "field": "file_name",
+          "operator": "regex",
+          "pattern": ".*\\.(docm|xlsm|pptm|dotm|xltm|potm|ppam|xlam|docx\\.exe|pdf\\.exe|jpg\\.exe|png\\.exe)$"
+        }
+      ]
+    },
+    {
+      "id": "rapid_bookmark_creation",
+      "name": "Rapid Bookmark Creation",
+      "description": "Unusual number of bookmarks created in short timeframe",
+      "level": "LOW",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "bookmark"
+        },
+        {
+          "field": "timestamp_utc",
+          "operator": "time_window",
+          "value": "5m",
+          "count": ">20"
+        }
+      ]
+    },
+    {
+      "id": "known_malware_hashes",
+      "name": "Known Malware File Hashes",
+      "description": "Downloads matching known malware file hashes",
+      "level": "HIGH",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "download"
+        },
+        {
+          "field": "file_hash_sha256",
+          "operator": "in",
+          "values": [
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "ffcd2ae615988f7bfda33bfaa9a1f6b8c493e1fab8066cc8177fa04e3237542a",
+            "ff705dffecd20294a7a0cdb5f23a212a7cc39eb538c055e47d53a34f6feebacf",
+            "fe5aedd6d39a3871c306cca4ff6dbb8b2dc980edebab92377e55576dac22f124",
+            "fd885d0fd20880cb0b672755e7a9b5a1951a892596444c84fde18ed73b523b16",
+            "fd75057993af111cf29aeb0924554d01ad28c071fb20cf9700831fd4402fbaf2",
+            "fc2117cb6a4433fc0a3711ce912f4a1794741dfe467cf7c64ac9250e125b927c",
+            "fc1d102f8b271fcfdc812325e7a7a4f23dd2c10b78c3b799c4692f0f04414ade",
+            "fc108bc7b13a8280e5f9a706de05968b7236f2acbe2ef4ac024c73224960b243",
+            "fb488e45a6338697d70301557cad14b110880f6838023b44d0125759123c4449",
+            "fac662e8ece923483c7baa3dba098467e1823e60ac63ab946e98f275c7bb62dd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phishing_url_patterns",
+      "name": "Phishing URL Patterns",
+      "description": "URLs matching common phishing patterns and techniques",
+      "level": "HIGH",
+      "conditions": [
+        {
+          "field": "url",
+          "operator": "regex",
+          "pattern": ".*(paypal|amazon|microsoft|google|apple|facebook|twitter|instagram|linkedin|github).*\\.(tk|ml|ga|cf|bit).*"
+        },
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "visit"
+        }
+      ]
+    },
+    {
+      "id": "data_exfiltration_patterns",
+      "name": "Data Exfiltration Patterns",
+      "description": "URLs or domains commonly used for data exfiltration",
+      "level": "HIGH",
+      "conditions": [
+        {
+          "field": "domain",
+          "operator": "regex",
+          "pattern": ".*(pastebin|hastebin|ghostbin|paste|upload|transfer|share|leak|dump|exfil).*"
+        },
+        {
+          "field": "event_type",
+          "operator": "in",
+          "values": ["visit", "download"]
+        }
+      ]
+    },
+    {
+      "id": "browser_extension_abuse",
+      "name": "Browser Extension Abuse",
+      "description": "Installation or usage of potentially malicious browser extensions",
+      "level": "MEDIUM",
+      "conditions": [
+        {
+          "field": "event_type",
+          "operator": "equals",
+          "value": "extension"
+        },
+        {
+          "field": "process_note",
+          "operator": "regex",
+          "pattern": ".*(adware|malware|suspicious|unauthorized|unknown.publisher).*"
+        }
+      ]
+    }
+  ]
+}
